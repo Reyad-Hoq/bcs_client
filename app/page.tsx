@@ -8,18 +8,24 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { JobCategories } from "@/components/JobCategories";
 import Navbar from "@/components/Navbar";
 
-export default function Home() {
-  return (
-    <div>
-      <Navbar />
-      <CircularMarquee />
-      <DemoExam />
-      <Hero />
-      <HowItWorks />
-      <JobCategories />
-      <Features />
-      <Faq/>
-      <Footer />
-    </div>
-  );
+// export default function Home() {
+//   return (
+//     <div>
+//       <Navbar />
+//       <CircularMarquee />
+//       <DemoExam />
+//       <Hero />
+//       <HowItWorks />
+//       <JobCategories />
+//       <Features />
+//       <Faq/>
+//       <Footer />
+//     </div>
+//   );
+// }
+export default function TestPage() {
+  // শুধু চেক করার জন্য সাময়িকভাবে এটি যোগ করুন
+  throw new Error("Testing error boundary page!");
+
+  return <div>Normal Content</div>;
 }

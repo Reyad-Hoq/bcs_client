@@ -88,16 +88,18 @@ export function Hero() {
 
         <div className="font-hind-siliguri mt-2 flex flex-col items-center gap-3 sm:flex-row">
           <Button
+            nativeButton={false}
             size="lg"
-            className="h-12 rounded-full bg-gradient-to-r from-[#1F6FEB] to-[#2BB673] px-6 text-white hover:opacity-90"
+            className="h-12 rounded-full bg-linear-to-r from-[#1F6FEB] to-[#2BB673] px-6 text-white hover:opacity-90"
             render={<a href="/mock" />}
           >
             <Timer />
             মক টেস্ট শুরু করুন
           </Button>
           <Button
+            nativeButton={false}
             size="lg"
-            className="h-12 rounded-full bg-gradient-to-r from-[#FFC93C] to-[#E8383D] px-6 text-white hover:opacity-90"
+            className="h-12 rounded-full bg-linear-to-r from-[#FFC93C] to-[#E8383D] px-6 text-white hover:opacity-90"
             render={<a href="/rapid-fire" />}
           >
             <Zap />

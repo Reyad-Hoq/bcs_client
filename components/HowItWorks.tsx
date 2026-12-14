@@ -1,16 +1,22 @@
-import { BarChart3, Target, Timer, UserPlus, UserRoundPlus } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import {
+  BarChart3,
+  Target,
+  Timer,
+  UserPlus,
+  UserRoundPlus,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 
 type Step = {
-  n: string
-  title: string
-  body: string
-  icon: LucideIcon
-  color: string // brand colour for badge, icon and arrow
-  free?: boolean
-}
+  n: string;
+  title: string;
+  body: string;
+  icon: LucideIcon;
+  color: string; // brand colour for badge, icon and arrow
+  free?: boolean;
+};
 
 const steps: Step[] = [
   {
@@ -42,7 +48,7 @@ const steps: Step[] = [
     icon: BarChart3,
     color: "#E8383D",
   },
-]
+];
 
 /** Dashed curved arrow that sits in the gap between two cards (large screens). */
 function Arrow({ color }: { color: string }) {
@@ -54,10 +60,22 @@ function Arrow({ color }: { color: string }) {
       className="absolute -right-[4.5rem] -top-6 z-10 hidden h-6 w-28 lg:block"
       style={{ color }}
     >
-      <path d="M2 24 C 40 2, 80 2, 112 12" stroke="currentColor" strokeWidth="2" strokeDasharray="5 5" strokeLinecap="round" />
-      <path d="M104 5 L113 12 L103 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M2 24 C 40 2, 80 2, 112 12"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeDasharray="5 5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M104 5 L113 12 L103 18"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
-  )
+  );
 }
 
 export function HowItWorks() {
@@ -80,7 +98,10 @@ export function HowItWorks() {
               {/* Step number badge */}
               <span
                 className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-bold text-white shadow-lg"
-                style={{ backgroundColor: s.color, boxShadow: `0 6px 16px ${s.color}59` }}
+                style={{
+                  backgroundColor: s.color,
+                  boxShadow: `0 6px 16px ${s.color}59`,
+                }}
               >
                 {s.n}
               </span>
@@ -90,7 +111,11 @@ export function HowItWorks() {
               {/* Icon tile */}
               <span
                 className="flex size-14 items-center justify-center rounded-2xl border"
-                style={{ backgroundColor: `${s.color}1f`, borderColor: `${s.color}55`, color: s.color }}
+                style={{
+                  backgroundColor: `${s.color}1f`,
+                  borderColor: `${s.color}55`,
+                  color: s.color,
+                }}
               >
                 <s.icon className="size-6" />
               </span>
@@ -103,23 +128,28 @@ export function HowItWorks() {
                   </span>
                 )}
               </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {s.body}
+              </p>
             </li>
           ))}
         </ol>
 
         <div className="mt-12 flex flex-col items-center gap-2">
           <Button
+            nativeButton={false}
             size="lg"
-            className="h-12 rounded-full bg-gradient-to-r from-[#1F6FEB] to-[#2BB673] px-6 text-white hover:opacity-90"
+            className="h-12 rounded-full bg-linear-to-r from-[#1F6FEB] to-[#2BB673] px-6 text-white hover:opacity-90"
             render={<a href="/signup" />}
           >
             <UserRoundPlus />
             ফ্রি সাইন আপ করুন
           </Button>
-          <p className="text-sm text-muted-foreground">সাইন আপ করলেই মক পরীক্ষা দিতে পারবেন।</p>
+          <p className="text-sm text-muted-foreground">
+            সাইন আপ করলেই মক পরীক্ষা দিতে পারবেন।
+          </p>
         </div>
       </div>
     </section>
-  )
+  );
 }

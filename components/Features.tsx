@@ -1,18 +1,28 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { ArrowLeft, ArrowRight, Flame, Lightbulb, NotebookPen, Search, Target, Timer, Zap } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import * as React from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Flame,
+  Lightbulb,
+  NotebookPen,
+  Search,
+  Target,
+  Timer,
+  Zap,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 
 type Feature = {
-  title: string
-  desc: string
-  icon: LucideIcon
-  color: string // brand colour for icon tile and corner glow
-  popular?: boolean
-}
+  title: string;
+  desc: string;
+  icon: LucideIcon;
+  color: string; // brand colour for icon tile and corner glow
+  popular?: boolean;
+};
 
 // Edit this list: add, remove or reorder features. `popular` shows the "জনপ্রিয়" badge.
 const features: Feature[] = [
@@ -54,15 +64,15 @@ const features: Feature[] = [
     icon: NotebookPen,
     color: "#E8383D",
   },
-]
+];
 
 export function Features() {
-  const scroller = React.useRef<HTMLDivElement>(null)
+  const scroller = React.useRef<HTMLDivElement>(null);
 
   function scrollBy(dir: 1 | -1) {
-    const el = scroller.current
-    if (!el) return
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" })
+    const el = scroller.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
   }
 
   return (
@@ -75,7 +85,9 @@ export function Features() {
               ফিচার
             </span>
           </h2>
-          <p className="text-muted-foreground">প্রস্তুতি হোক স্মার্ট সব ফিচারের সাথে।</p>
+          <p className="text-muted-foreground">
+            প্রস্তুতি হোক স্মার্ট সব ফিচারের সাথে।
+          </p>
         </div>
 
         <div className="mt-12">
@@ -104,22 +116,40 @@ export function Features() {
 
                 <span
                   className="relative flex size-14 items-center justify-center rounded-2xl border"
-                  style={{ backgroundColor: `${f.color}1f`, borderColor: `${f.color}55`, color: f.color }}
+                  style={{
+                    backgroundColor: `${f.color}1f`,
+                    borderColor: `${f.color}55`,
+                    color: f.color,
+                  }}
                 >
                   <f.icon className="size-6" />
                 </span>
 
                 <h3 className="relative text-lg font-bold">{f.title}</h3>
-                <p className="relative text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
+                <p className="relative text-sm leading-relaxed text-muted-foreground">
+                  {f.desc}
+                </p>
               </article>
             ))}
           </div>
 
           <div className="mt-4 flex justify-center gap-2">
-            <Button variant="outline" size="icon" className="rounded-full" aria-label="আগের ফিচার" onClick={() => scrollBy(-1)}>
+            <Button
+              variant="outline"
+              size="icon"
+              className="rounded-full"
+              aria-label="আগের ফিচার"
+              onClick={() => scrollBy(-1)}
+            >
               <ArrowLeft />
             </Button>
-            <Button variant="outline" size="icon" className="rounded-full" aria-label="পরের ফিচার" onClick={() => scrollBy(1)}>
+            <Button
+              variant="outline"
+              size="icon"
+              className="rounded-full"
+              aria-label="পরের ফিচার"
+              onClick={() => scrollBy(1)}
+            >
               <ArrowRight />
             </Button>
           </div>
@@ -127,8 +157,9 @@ export function Features() {
 
         <div className="mt-10 flex justify-center">
           <Button
+            nativeButton={false}
             size="lg"
-            className="h-12 rounded-full bg-gradient-to-r from-[#1F6FEB] to-[#4F46E5] px-6 text-white shadow-lg shadow-[#1F6FEB]/30 hover:opacity-90"
+            className="h-12 rounded-full bg-linear-to-r from-[#1F6FEB] to-[#4F46E5] px-6 text-white shadow-lg shadow-[#1F6FEB]/30 hover:opacity-90"
             render={<a href="/features" />}
           >
             সব ফিচার দেখুন
@@ -137,5 +168,5 @@ export function Features() {
         </div>
       </div>
     </section>
-  )
+  );
 }
