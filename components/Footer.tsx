@@ -199,6 +199,7 @@ export function Footer() {
             {socials.map(({ label, href, icon: Icon }) => (
               <li key={label}>
                 <Button
+                  nativeButton={false}
                   variant="outline"
                   size="icon"
                   className="rounded-full"

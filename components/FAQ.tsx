@@ -1,10 +1,11 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { ArrowRight, CircleHelp, Mail, Plus, X } from "lucide-react"
+import * as React from "react";
+import { ArrowRight, CircleHelp, Mail, Plus, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 // Edit this list: add, remove or reorder questions.
 const faqs = [
@@ -28,10 +29,10 @@ const faqs = [
     q: "Rapid Fire মোড কী?",
     a: "এটি দ্রুত অনুশীলনের মোড। প্রতি প্রশ্নে ১৫ সেকেন্ড সময় থাকে, একবার উত্তর দিলে আর বদলানো যায় না, আর পরপর সঠিক উত্তরের ধারা (streak) গোনা হয়। শেষে শুধু স্কোর ও ভুলগুলো দেখানো হয়।",
   },
-]
+];
 
 export function Faq() {
-  const [open, setOpen] = React.useState<number | null>(0)
+  const [open, setOpen] = React.useState<number | null>(0);
 
   return (
     <section className="border-b">
@@ -42,10 +43,15 @@ export function Faq() {
             <CircleHelp className="size-3.5" />
             সচরাচর জিজ্ঞাসা
           </span>
-          <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">FAQ</h2>
+          <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">
+            FAQ
+          </h2>
           <p className="max-w-sm text-muted-foreground">
             যা জানতে চান, এখানে পেয়ে যাবেন। আরও কিছু জানার থাকলে{" "}
-            <a href="/contact" className="font-semibold text-foreground underline underline-offset-4">
+            <a
+              href="/contact"
+              className="font-semibold text-foreground underline underline-offset-4"
+            >
               অনুগ্রহ করে যোগাযোগ করুন
             </a>
             ।
@@ -53,7 +59,12 @@ export function Faq() {
 
           <div className="mt-2 flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed bg-card px-5 py-4">
             <span className="text-sm">আরও কোনো জিজ্ঞাসা আছে?</span>
-            <Button variant="outline" className="rounded-full" render={<a href="/contact" />}>
+            <Button
+              nativeButton={false}
+              variant="outline"
+              className="rounded-full"
+              render={<a href="/contact" target="_blank" rel="noopener noreferrer" />}
+            >
               <Mail />
               যোগাযোগ করুন
             </Button>
@@ -63,13 +74,13 @@ export function Faq() {
         {/* Right: accordion */}
         <div className="flex flex-col gap-3">
           {faqs.map((f, i) => {
-            const isOpen = open === i
+            const isOpen = open === i;
             return (
               <div
                 key={f.q}
                 className={cn(
                   "rounded-2xl border bg-card transition-shadow",
-                  isOpen && "border-[#FF9A1F]/70 shadow-lg shadow-[#FF9A1F]/10"
+                  isOpen && "border-[#FF9A1F]/70 shadow-lg shadow-[#FF9A1F]/10",
                 )}
               >
                 <h3>
@@ -85,10 +96,16 @@ export function Faq() {
                     <span
                       className={cn(
                         "flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors",
-                        isOpen ? "bg-gradient-to-br from-[#FF9A1F] to-[#F0372B] text-white" : "bg-muted text-muted-foreground"
+                        isOpen
+                          ? "bg-gradient-to-br from-[#FF9A1F] to-[#F0372B] text-white"
+                          : "bg-muted text-muted-foreground",
                       )}
                     >
-                      {isOpen ? <X className="size-4" /> : <Plus className="size-4" />}
+                      {isOpen ? (
+                        <X className="size-4" />
+                      ) : (
+                        <Plus className="size-4" />
+                      )}
                     </span>
                   </button>
                 </h3>
@@ -99,19 +116,26 @@ export function Faq() {
                   aria-labelledby={`faq-q-${i}`}
                   className={cn(
                     "grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none",
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                   )}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+                    <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
+                      {f.a}
+                    </p>
                   </div>
                 </div>
               </div>
-            )
+            );
           })}
 
           <div className="mt-3 flex justify-center">
-            <Button variant="outline" className="h-11 rounded-full px-6" render={<a href="/faq" />}>
+            <Button
+              nativeButton={false}
+              variant="outline"
+              className="h-11 rounded-full px-6"
+              render={<a href="/faq" />}
+            >
               সব প্রশ্নোত্তর দেখুন
               <ArrowRight />
             </Button>
@@ -119,5 +143,5 @@ export function Faq() {
         </div>
       </div>
     </section>
-  )
+  );
 }

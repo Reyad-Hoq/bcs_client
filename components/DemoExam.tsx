@@ -64,8 +64,9 @@ export function DemoExam() {
             </dl>
 
             <Button
+              nativeButton={false}
               size="lg"
-              className="h-12 rounded-full bg-gradient-to-r from-[#1F6FEB] to-[#4F46E5] px-6 text-white shadow-lg shadow-[#1F6FEB]/30 hover:opacity-90"
+              className="h-12 rounded-full bg-linear-to-r from-[#1F6FEB] to-[#4F46E5] px-6 text-white shadow-lg shadow-[#1F6FEB]/30 hover:opacity-90"
               render={<a href={DEMO.href} />}
             >
               <PenLine />

@@ -1,5 +1,5 @@
 "use client";
-
+//icons
 import {
   BarChart3,
   Home,
@@ -8,6 +8,7 @@ import {
   Menu,
   Timer,
   Zap,
+  LayoutDashboard as Dashboard,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,8 @@ import {
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { authClient } from "@/lib/auth-client";
+import { redirect } from "next/navigation";
 
 const links = [
   { href: "/", label: "হোম", icon: Home },
@@ -55,6 +58,13 @@ function LogoMark({ className }: { className?: string }) {
 }
 
 export default function Navbar({ current = "/" }: { current?: string }) {
+  const { data: session } = authClient.useSession();
+  const loggedIn = !!session?.user;
+
+  const handleSignOut = async () => {
+    await authClient.signOut();
+    redirect("/");
+  };
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
@@ -73,6 +83,7 @@ export default function Navbar({ current = "/" }: { current?: string }) {
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map(({ href, label, icon: Icon }) => (
             <Button
+              nativeButton={false}
               className="font-noto-sans-bengali text-md"
               key={href}
               variant={current === href ? "secondary" : "ghost"}
@@ -92,12 +103,30 @@ export default function Navbar({ current = "/" }: { current?: string }) {
         {/* Actions */}
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/auth/login" aria-label="লগইন পৃষ্ঠা">
-            <Button variant="default" className="hidden sm:inline-flex">
-              <LogIn />
-              লগইন
-            </Button>
-          </Link>
+          {loggedIn ? (
+            <>
+              <Link href="/dashboard" aria-label="ড্যাশবোর্ড">
+                <Button variant="default" className="hidden sm:inline-flex">
+                  <Dashboard />
+                  ড্যাশবোর্ড
+                </Button>
+              </Link>
+              <Button
+                onClick={handleSignOut}
+                className="rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600"
+              >
+                Logout
+              </Button>
+            </>
+          ) : (
+            <Link href="/auth/login" aria-label="লগইন পৃষ্ঠা">
+              <Button variant="default" className="hidden sm:inline-flex">
+                <LogIn />
+                লগইন
+              </Button>
+            </Link>
+          )}
+
           {/* Mobile menu */}
           <Sheet>
             <SheetTrigger
