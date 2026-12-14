@@ -15,8 +15,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthShell } from "@/components/Authshell";
+import { authClient } from "@/lib/auth-client";
 
-export default function LoginPage() {
+const LoginPage = () => {
   const [show, setShow] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState("");
@@ -34,8 +35,15 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      // TODO: call your login API here
-      // await fetch("/api/login", { method: "POST", body: JSON.stringify({ id, password }) })
+      const { data, error } = await authClient.signIn.email({
+        email: id,
+        password: password,
+        rememberMe: true,
+        callbackURL: "/dashboard",
+      });
+      if (error) {
+        setError(error.message || "লগইন করতে সমস্যা হয়েছে।");
+      }
     } finally {
       setLoading(false);
     }
@@ -118,4 +126,5 @@ export default function LoginPage() {
       </Card>
     </AuthShell>
   );
-}
+};
+export default LoginPage;
