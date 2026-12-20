@@ -139,8 +139,13 @@ export function HowItWorks() {
           <Button
             nativeButton={false}
             size="lg"
+<<<<<<< HEAD:components/HowItWorks.tsx
             className="h-12 rounded-full bg-linear-to-r from-[#1F6FEB] to-[#2BB673] px-6 text-white hover:opacity-90"
             render={<a href="/signup" />}
+=======
+            className="h-12 rounded-full bg-gradient-to-r from-[#1F6FEB] to-[#2BB673] px-6 text-white hover:opacity-90"
+            render={<a href="/auth/signup" />}
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/HowItWorks.tsx
           >
             <UserRoundPlus />
             ফ্রি সাইন আপ করুন

@@ -54,6 +54,7 @@ export default function ErrorPage({
           আবার চেষ্টা করুন
         </Button>
         <Link href="/">
+<<<<<<< HEAD
         <Button
           size="lg"
           variant="outline"
@@ -62,6 +63,16 @@ export default function ErrorPage({
           <Home />
           হোমে ফিরুন
         </Button>
+=======
+          <Button
+            size="lg"
+            variant="outline"
+            className="h-12 rounded-full px-6"
+          >
+            <Home />
+            হোমে ফিরুন
+          </Button>
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added)
         </Link>
       </div>
     </main>

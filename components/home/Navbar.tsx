@@ -1,14 +1,17 @@
 "use client";
 //icons
 import {
-  BarChart3,
   Home,
   ListChecks,
   LogIn,
   Menu,
   Timer,
   Zap,
+<<<<<<< HEAD:components/Navbar.tsx
   LayoutDashboard as Dashboard,
+=======
+  User as Profile,
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -22,42 +25,25 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+<<<<<<< HEAD:components/Navbar.tsx
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { authClient } from "@/lib/auth-client";
 import { redirect } from "next/navigation";
+=======
+import { ThemeToggle } from "@/components/home/ThemeToggle";
+import { LogoMark } from "@/components/home/Authshell";
+import { handleSignOut, useSession } from "@/lib/session/session";
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
 
 const links = [
   { href: "/", label: "হোম", icon: Home },
   { href: "/mock", label: "মক টেস্ট", icon: Timer },
   { href: "/rapid-fire", label: "Rapid Fire", icon: Zap },
   { href: "/subjects", label: "বিষয়ভিত্তিক", icon: ListChecks },
-  { href: "/results", label: "ফলাফল", icon: BarChart3 },
 ];
 
-function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="40 24 160 152" className={className} aria-hidden="true">
-      <defs>
-        <clipPath id="nav-top">
-          <circle cx="120" cy="74" r="50" />
-        </clipPath>
-        <clipPath id="nav-left">
-          <circle cx="90" cy="126" r="50" />
-        </clipPath>
-      </defs>
-      <circle cx="120" cy="74" r="50" fill="#1F6FEB" fillOpacity="0.9" />
-      <circle cx="90" cy="126" r="50" fill="#2BB673" fillOpacity="0.9" />
-      <circle cx="150" cy="126" r="50" fill="#E8383D" fillOpacity="0.9" />
-      <g clipPath="url(#nav-top)">
-        <g clipPath="url(#nav-left)">
-          <circle cx="150" cy="126" r="50" fill="#FFC93C" />
-        </g>
-      </g>
-    </svg>
-  );
-}
-
 export default function Navbar({ current = "/" }: { current?: string }) {
+<<<<<<< HEAD:components/Navbar.tsx
   const { data: session } = authClient.useSession();
   const loggedIn = !!session?.user;
 
@@ -65,6 +51,12 @@ export default function Navbar({ current = "/" }: { current?: string }) {
     await authClient.signOut();
     redirect("/");
   };
+=======
+  const { data: session, isPending, error } = useSession();
+  const loggedIn = !!session?.user;
+
+  
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
@@ -101,21 +93,42 @@ export default function Navbar({ current = "/" }: { current?: string }) {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center md:gap-2">
           <ThemeToggle />
+<<<<<<< HEAD:components/Navbar.tsx
           {loggedIn ? (
             <>
               <Link href="/dashboard" aria-label="ড্যাশবোর্ড">
                 <Button variant="default" className="hidden sm:inline-flex">
                   <Dashboard />
                   ড্যাশবোর্ড
+=======
+          {isPending ? (
+            <div className="hidden sm:flex items-center gap-2">
+              <div className="h-9 w-24 animate-pulse rounded-md bg-muted" />
+              <div className="h-9 w-20 animate-pulse rounded-md bg-muted" />
+            </div>
+          ) : loggedIn ? (
+            <>
+              <Link href="/profile" aria-label="প্রোফাইল">
+                <Button variant="default" className="hidden sm:inline-flex">
+                  <Profile />
+                  প্রোফাইল
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
                 </Button>
               </Link>
               <Button
                 onClick={handleSignOut}
+<<<<<<< HEAD:components/Navbar.tsx
                 className="rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600"
               >
                 Logout
+=======
+                variant="default"
+                className="hidden sm:inline-flex bg-red-500 px-4 py-2 text-white hover:bg-red-600"
+              >
+                লগ আউট
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
               </Button>
             </>
           ) : (
@@ -126,7 +139,10 @@ export default function Navbar({ current = "/" }: { current?: string }) {
               </Button>
             </Link>
           )}
+<<<<<<< HEAD:components/Navbar.tsx
 
+=======
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
           {/* Mobile menu */}
           <Sheet>
             <SheetTrigger
@@ -164,12 +180,30 @@ export default function Navbar({ current = "/" }: { current?: string }) {
                     {label}
                   </SheetClose>
                 ))}
-                <Link href="/auth/login" aria-label="লগইন পৃষ্ঠা">
-                  <Button variant="outline" className="mt-3 justify-start">
-                    <LogIn />
-                    লগইন
-                  </Button>
-                </Link>
+                {loggedIn ? (
+                  <>
+                    <Link href="/profile" aria-label="প্রোফাইল">
+                      <Button variant="ghost">
+                        <Profile />
+                        প্রোফাইল
+                      </Button>
+                    </Link>
+                    <Button
+                      onClick={handleSignOut}
+                      variant="default"
+                      className="rounded-lg w-28 bg-red-500 px-4 py-2 text-white hover:bg-red-600"
+                    >
+                      লগ আউট
+                    </Button>
+                  </>
+                ) : (
+                  <Link href="/auth/login" aria-label="লগইন পৃষ্ঠা">
+                    <Button variant="default">
+                      <LogIn />
+                      লগইন
+                    </Button>
+                  </Link>
+                )}
               </nav>
             </SheetContent>
           </Sheet>

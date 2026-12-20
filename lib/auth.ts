@@ -30,6 +30,15 @@ export const auth = betterAuth({
         required: false,
         input: true,
       },
+<<<<<<< HEAD
+=======
+      role: {
+        type: ["user", "admin"],
+        required: false,
+        defaultValue: "user",
+        input: false,
+      },
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added)
     },
   },
 });

@@ -1,12 +1,12 @@
-import { CircularMarquee } from "@/components/CircularMarquee";
-import { DemoExam } from "@/components/DemoExam";
-import { Faq } from "@/components/FAQ";
-import { Features } from "@/components/Features";
-import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/HeroSection";
-import { HowItWorks } from "@/components/HowItWorks";
-import { JobCategories } from "@/components/JobCategories";
-import Navbar from "@/components/Navbar";
+import { CircularMarquee } from "@/components/home/CircularMarquee";
+import { DemoExam } from "@/components/home/DemoExam";
+import { Faq } from "@/components/home/FAQ";
+import { Features } from "@/components/home/Features";
+import { Footer } from "@/components/home/Footer";
+import { Hero } from "@/components/home/HeroSection";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { JobCategories } from "@/components/home/JobCategories";
+import Navbar from "@/components/home/Navbar";
 
 // export default function Home() {
 //   return (

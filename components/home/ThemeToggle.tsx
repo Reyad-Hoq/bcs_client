@@ -5,11 +5,12 @@ import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <Button
+      className={className}
       variant="ghost"
       size="icon"
       aria-label="দিন/রাতের থিম বদলান"

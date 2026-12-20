@@ -13,9 +13,9 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { LogoMark } from "@/components/Authshell";
+import { LogoMark } from "@/components/home/Authshell";
 import { Suspense } from "react";
-import { DateDisplay } from "./DateDisplay";
+import { DateDisplay } from "@/components/home/DateDisplay";
 
 const columns = [
   {

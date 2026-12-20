@@ -14,11 +14,11 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { AuthShell } from "@/components/Authshell";
+import { AuthShell } from "@/components/home/Authshell";
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
-type Errors = Partial<
-  Record<"username" | "email" | "mobile" | "password", string>
->;
+type Errors = Partial<Record<"name" | "email" | "mobile" | "password", string>>;
 
 // Accepts 01XXXXXXXXX, +8801XXXXXXXXX or 8801XXXXXXXXX (operator digit 3-9)
 const MOBILE_RE = /^(?:\+?88)?01[3-9]\d{8}$/;
@@ -26,6 +26,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USERNAME_RE = /^[a-zA-Z0-9_]{3,20}$/;
 
 export default function SignupPage() {
+  const router = useRouter();
+
   const [show, setShow] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [errors, setErrors] = React.useState<Errors>({});
@@ -33,14 +35,14 @@ export default function SignupPage() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    const username = String(d.get("username") || "").trim();
+    const name = String(d.get("username") || "").trim();
     const email = String(d.get("email") || "").trim();
     const mobile = String(d.get("mobile") || "").replace(/[\s-]/g, "");
     const password = String(d.get("password") || "");
 
     const next: Errors = {};
-    if (!USERNAME_RE.test(username))
-      next.username = "৩–২০ অক্ষর, শুধু ইংরেজি অক্ষর, সংখ্যা ও _ ব্যবহার করুন।";
+    if (!USERNAME_RE.test(name))
+      next.name = "৩–২০ অক্ষর, শুধু ইংরেজি অক্ষর, সংখ্যা ও _ ব্যবহার করুন।";
     if (!EMAIL_RE.test(email)) next.email = "সঠিক ইমেইল ঠিকানা দিন।";
     if (!MOBILE_RE.test(mobile))
       next.mobile = "সঠিক মোবাইল নম্বর দিন, যেমন 01712345678।";
@@ -52,8 +54,24 @@ export default function SignupPage() {
 
     setLoading(true);
     try {
-      // TODO: call your sign up API here
-      // await fetch("/api/signup", { method: "POST", body: JSON.stringify({ username, email, mobile, password }) })
+      const { data, error } = await authClient.signUp.email(
+        {
+          name,
+          email,
+          password,
+          mobile,
+          callbackURL: "/",
+        },
+        {
+          onSuccess: () => {
+            router.push("/");
+            router.refresh();
+          },
+          onError: (ctx) => {
+            console.error(ctx.error.message);
+          },
+        },
+      );
     } finally {
       setLoading(false);
     }
@@ -68,17 +86,13 @@ export default function SignupPage() {
         </CardHeader>
         <CardContent>
           <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-            <Field
-              id="username"
-              label="পরীক্ষার্থীর নাম"
-              error={errors.username}
-            >
+            <Field id="username" label="পরীক্ষার্থীর নাম" error={errors.name}>
               <Input
-                id="username"
-                name="username"
+                id="name"
+                name="name"
                 autoComplete="username"
                 placeholder="rahim01"
-                aria-invalid={!!errors.username}
+                aria-invalid={!!errors.name}
               />
             </Field>
 

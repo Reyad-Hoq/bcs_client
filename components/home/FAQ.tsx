@@ -5,7 +5,10 @@ import { ArrowRight, CircleHelp, Mail, Plus, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+<<<<<<< HEAD:components/FAQ.tsx
 import Link from "next/link";
+=======
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/FAQ.tsx
 
 // Edit this list: add, remove or reorder questions.
 const faqs = [
@@ -60,10 +63,16 @@ export function Faq() {
           <div className="mt-2 flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed bg-card px-5 py-4">
             <span className="text-sm">আরও কোনো জিজ্ঞাসা আছে?</span>
             <Button
+<<<<<<< HEAD:components/FAQ.tsx
               nativeButton={false}
               variant="outline"
               className="rounded-full"
               render={<a href="/contact" target="_blank" rel="noopener noreferrer" />}
+=======
+              variant="outline"
+              className="rounded-full"
+              render={<a href="/contact" />}
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/FAQ.tsx
             >
               <Mail />
               যোগাযোগ করুন
@@ -131,7 +140,10 @@ export function Faq() {
 
           <div className="mt-3 flex justify-center">
             <Button
+<<<<<<< HEAD:components/FAQ.tsx
               nativeButton={false}
+=======
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/FAQ.tsx
               variant="outline"
               className="h-11 rounded-full px-6"
               render={<a href="/faq" />}

@@ -1,21 +1,24 @@
 import * as React from "react";
 import Link from "next/link";
 export function LogoMark({ className }: { className?: string }) {
+  const id = React.useId();
+  const topClipId = `auth-top-${id}`;
+  const leftClipId = `auth-left-${id}`;
   return (
     <svg viewBox="40 24 160 152" className={className} aria-hidden="true">
       <defs>
-        <clipPath id="auth-top">
+        <clipPath id={topClipId}>
           <circle cx="120" cy="74" r="50" />
         </clipPath>
-        <clipPath id="auth-left">
+        <clipPath id={leftClipId}>
           <circle cx="90" cy="126" r="50" />
         </clipPath>
       </defs>
       <circle cx="120" cy="74" r="50" fill="#1F6FEB" fillOpacity="0.9" />
       <circle cx="90" cy="126" r="50" fill="#2BB673" fillOpacity="0.9" />
-      <circle cx="150" cy="126" r="50" fill="#E8383D" fillOpacity="0.9" />
-      <g clipPath="url(#auth-top)">
-        <g clipPath="url(#auth-left)">
+      <circle cx="150" cy="126" r="50" fill="#E8383E" fillOpacity="0.9" />
+      <g clipPath={`url(#${topClipId})`}>
+        <g clipPath={`url(#${leftClipId})`}>
           <circle cx="150" cy="126" r="50" fill="#FFC93C" />
         </g>
       </g>

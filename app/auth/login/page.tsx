@@ -14,7 +14,11 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+<<<<<<< HEAD
 import { AuthShell } from "@/components/Authshell";
+=======
+import { AuthShell } from "@/components/home/Authshell";
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added)
 import { authClient } from "@/lib/auth-client";
 
 const LoginPage = () => {
@@ -39,10 +43,17 @@ const LoginPage = () => {
         email: id,
         password: password,
         rememberMe: true,
+<<<<<<< HEAD
         callbackURL: "/dashboard",
       });
       if (error) {
         setError(error.message || "লগইন করতে সমস্যা হয়েছে।");
+=======
+        callbackURL: "/",
+      });
+      if (error) {
+        setError(error.message || "লগইন করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+>>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added)
       }
     } finally {
       setLoading(false);
