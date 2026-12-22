@@ -14,14 +14,16 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-<<<<<<< HEAD
-import { AuthShell } from "@/components/Authshell";
-=======
 import { AuthShell } from "@/components/home/Authshell";
->>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added)
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
+import { getSession, useSession } from "@/lib/session/session";
+import { useRouter } from "next/navigation";
 
 const LoginPage = () => {
+  const user = useSession();
+  const router = useRouter();
+
   const [show, setShow] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState("");
@@ -43,17 +45,14 @@ const LoginPage = () => {
         email: id,
         password: password,
         rememberMe: true,
-<<<<<<< HEAD
-        callbackURL: "/dashboard",
+        callbackURL: "/profile",
       });
-      if (error) {
-        setError(error.message || "লগইন করতে সমস্যা হয়েছে।");
-=======
-        callbackURL: "/",
-      });
+      console.log(data);
+      if (data) {
+        toast.success("Logged In Successfully");
+      }
       if (error) {
         setError(error.message || "লগইন করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
->>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added)
       }
     } finally {
       setLoading(false);

@@ -10,6 +10,6 @@ export const getSession = () => {
 };
 
 export const handleSignOut = async () => {
-    await authClient.signOut();
-    redirect("/");
-  };
+  await authClient.signOut();
+  redirect("/");
+};

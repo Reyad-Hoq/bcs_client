@@ -21,6 +21,8 @@ import {
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { authClient } from "@/lib/auth-client";
+import SkeletonLoadingPage from "@/app/(account)/loading";
+import { capitalizeFirst } from "@/lib/capitalize";
 
 /* ---------------------------------------------------------------
    SAMPLE DATA. Replace every value below with real data from your
@@ -106,7 +108,9 @@ function tone(pct: number) {
 
 export default function Dashboard() {
   const { data: session, isPending, error } = authClient.useSession();
-  console.log("user", session?.user);
+  if (isPending) return <SkeletonLoadingPage />;
+  if (!session?.user) return null;
+  const user = session?.user || "User";
 
   const weak = [...subjects].sort((a, b) => a.pct - b.pct).slice(0, 2);
 
@@ -116,7 +120,7 @@ export default function Dashboard() {
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">
-            স্বাগতম, {session?.user.name}
+            স্বাগতম, {capitalizeFirst(user?.name)}
           </h1>
           <p className="text-muted-foreground">
             আজকের প্রস্তুতি কেমন হচ্ছে, এক নজরে দেখে নিন।

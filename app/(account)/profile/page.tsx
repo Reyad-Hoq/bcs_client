@@ -14,6 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import SkeletonLoadingPage from "@/app/(account)/loading";
 
 // SAMPLE values: load the real signed-in user's data here
 const initial = {
@@ -49,8 +50,13 @@ export default function ProfilePage() {
   const [saved, setSaved] = React.useState(false);
   const [errors, setErrors] = React.useState<Errors>({});
   const [name, setName] = React.useState(initial.fullName);
-  const { data: session } = authClient.useSession();
+  const { data: session, isPending, error } = authClient.useSession();
+
+  if (isPending) return <SkeletonLoadingPage />;
+  if (!session?.user) return null;
+
   const user = session?.user;
+
   async function saveProfile(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);

@@ -7,11 +7,8 @@ import {
   Menu,
   Timer,
   Zap,
-<<<<<<< HEAD:components/Navbar.tsx
-  LayoutDashboard as Dashboard,
-=======
   User as Profile,
->>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
+  LayoutDashboard as Dashboard,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -25,15 +22,12 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-<<<<<<< HEAD:components/Navbar.tsx
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemeSwitch, ThemeToggle } from "@/components/home/ThemeToggle";
 import { authClient } from "@/lib/auth-client";
 import { redirect } from "next/navigation";
-=======
-import { ThemeToggle } from "@/components/home/ThemeToggle";
-import { LogoMark } from "@/components/home/Authshell";
-import { handleSignOut, useSession } from "@/lib/session/session";
->>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
+import { LogoMark } from "./Authshell";
+import { toast } from "sonner";
+import { capitalizeFirst } from "@/lib/capitalize";
 
 const links = [
   { href: "/", label: "হোম", icon: Home },
@@ -43,20 +37,15 @@ const links = [
 ];
 
 export default function Navbar({ current = "/" }: { current?: string }) {
-<<<<<<< HEAD:components/Navbar.tsx
   const { data: session } = authClient.useSession();
   const loggedIn = !!session?.user;
+  const name = session?.user?.name || "User";
 
   const handleSignOut = async () => {
     await authClient.signOut();
+    toast.info("আপনি সাইন আউট করেছেন");
     redirect("/");
   };
-=======
-  const { data: session, isPending, error } = useSession();
-  const loggedIn = !!session?.user;
-
-  
->>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
@@ -94,41 +83,25 @@ export default function Navbar({ current = "/" }: { current?: string }) {
 
         {/* Actions */}
         <div className="flex items-center md:gap-2">
-          <ThemeToggle />
-<<<<<<< HEAD:components/Navbar.tsx
+          <ThemeToggle className="hidden sm:inline-flex" />
           {loggedIn ? (
-            <>
-              <Link href="/dashboard" aria-label="ড্যাশবোর্ড">
-                <Button variant="default" className="hidden sm:inline-flex">
-                  <Dashboard />
-                  ড্যাশবোর্ড
-=======
-          {isPending ? (
-            <div className="hidden sm:flex items-center gap-2">
-              <div className="h-9 w-24 animate-pulse rounded-md bg-muted" />
-              <div className="h-9 w-20 animate-pulse rounded-md bg-muted" />
-            </div>
-          ) : loggedIn ? (
             <>
               <Link href="/profile" aria-label="প্রোফাইল">
                 <Button variant="default" className="hidden sm:inline-flex">
                   <Profile />
-                  প্রোফাইল
->>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
+                  {capitalizeFirst(name)}
+                </Button>
+              </Link>
+              <Link href="/profile" aria-label="প্রোফাইল">
+                <Button variant="default" className="sm:hidden inline-flex">
+                  <Profile className="bg-red" />
                 </Button>
               </Link>
               <Button
                 onClick={handleSignOut}
-<<<<<<< HEAD:components/Navbar.tsx
-                className="rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600"
+                className="hidden sm:inline-flex rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600"
               >
                 Logout
-=======
-                variant="default"
-                className="hidden sm:inline-flex bg-red-500 px-4 py-2 text-white hover:bg-red-600"
-              >
-                লগ আউট
->>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
               </Button>
             </>
           ) : (
@@ -139,10 +112,6 @@ export default function Navbar({ current = "/" }: { current?: string }) {
               </Button>
             </Link>
           )}
-<<<<<<< HEAD:components/Navbar.tsx
-
-=======
->>>>>>> d0e05fb (subjects bangla english internatinal ict mock mental-ability added):components/home/Navbar.tsx
           {/* Mobile menu */}
           <Sheet>
             <SheetTrigger
@@ -185,9 +154,10 @@ export default function Navbar({ current = "/" }: { current?: string }) {
                     <Link href="/profile" aria-label="প্রোফাইল">
                       <Button variant="ghost">
                         <Profile />
-                        প্রোফাইল
+                        {capitalizeFirst(name)}
                       </Button>
                     </Link>
+                    <ThemeSwitch />
                     <Button
                       onClick={handleSignOut}
                       variant="default"

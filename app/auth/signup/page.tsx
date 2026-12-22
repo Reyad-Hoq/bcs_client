@@ -35,7 +35,7 @@ export default function SignupPage() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    const name = String(d.get("username") || "").trim();
+    const name = String(d.get("name") || "").trim();
     const email = String(d.get("email") || "").trim();
     const mobile = String(d.get("mobile") || "").replace(/[\s-]/g, "");
     const password = String(d.get("password") || "");
@@ -86,11 +86,11 @@ export default function SignupPage() {
         </CardHeader>
         <CardContent>
           <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-            <Field id="username" label="পরীক্ষার্থীর নাম" error={errors.name}>
+            <Field id="name" label="পরীক্ষার্থীর নাম" error={errors.name}>
               <Input
                 id="name"
                 name="name"
-                autoComplete="username"
+                autoComplete="name"
                 placeholder="rahim01"
                 aria-invalid={!!errors.name}
               />
