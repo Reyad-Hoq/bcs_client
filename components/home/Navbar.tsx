@@ -1,14 +1,12 @@
 "use client";
 //icons
 import {
-  Home,
   ListChecks,
   LogIn,
   Menu,
   Timer,
   Zap,
   User as Profile,
-  LayoutDashboard as Dashboard,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -28,9 +26,10 @@ import { redirect } from "next/navigation";
 import { LogoMark } from "./Authshell";
 import { toast } from "sonner";
 import { capitalizeFirst } from "@/lib/capitalize";
+import AboutDropdown from "../shared/about-dropdown";
+import AboutDropdownDesktop from "../shared/about-dropwdown-desktop";
 
 const links = [
-  { href: "/", label: "হোম", icon: Home },
   { href: "/mock", label: "মক টেস্ট", icon: Timer },
   { href: "/rapid-fire", label: "Rapid Fire", icon: Zap },
   { href: "/subjects", label: "বিষয়ভিত্তিক", icon: ListChecks },
@@ -62,10 +61,13 @@ export default function Navbar({ current = "/" }: { current?: string }) {
 
         {/* Desktop links */}
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          <div>
+            <AboutDropdownDesktop />
+          </div>
           {links.map(({ href, label, icon: Icon }) => (
             <Button
               nativeButton={false}
-              className="font-noto-sans-bengali text-md"
+              className="font-noto-sans-bengali text-sm"
               key={href}
               variant={current === href ? "secondary" : "ghost"}
               render={
@@ -134,6 +136,9 @@ export default function Navbar({ current = "/" }: { current?: string }) {
                 </SheetTitle>
               </SheetHeader>
               <nav aria-label="Mobile" className="flex flex-col gap-1 px-4">
+                <div>
+                  <AboutDropdown />
+                </div>
                 {links.map(({ href, label, icon: Icon }) => (
                   <SheetClose
                     key={href}

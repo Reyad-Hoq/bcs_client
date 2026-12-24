@@ -35,7 +35,7 @@ export function Faq() {
   const [open, setOpen] = React.useState<number | null>(0);
 
   return (
-    <section className="border-b">
+    <section className="border-b scroll-mt-28" id="faq">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         {/* Left: heading + contact box */}
         <div className="flex flex-col items-start gap-4">
@@ -63,7 +63,9 @@ export function Faq() {
               nativeButton={false}
               variant="outline"
               className="rounded-full"
-              render={<a href="/contact" target="_blank" rel="noopener noreferrer" />}
+              render={
+                <a href="/contact" target="_blank" rel="noopener noreferrer" />
+              }
             >
               <Mail />
               যোগাযোগ করুন
