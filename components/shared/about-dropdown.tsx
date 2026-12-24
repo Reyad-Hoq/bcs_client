@@ -48,8 +48,6 @@ const aboutLinks = [
 export default function AboutDropdown() {
   return (
     <Accordion
-      type="single"
-      collapsible
       className="w-full"
     >
       <AccordionItem

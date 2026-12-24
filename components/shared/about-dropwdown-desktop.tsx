@@ -36,7 +36,7 @@ export default function AboutDropdownDesktop() {
 
       <DropdownMenuContent align="start" sideOffset={8} className="w-52">
         {aboutLinks.map(({ title, href, icon: Icon }) => (
-          <DropdownMenuItem key={href} asChild>
+          <DropdownMenuItem key={href}>
             <Link
               href={href}
               className="flex cursor-pointer items-center gap-2"
