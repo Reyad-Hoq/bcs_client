@@ -53,7 +53,12 @@ export const metadata: Metadata = {
   description:
     "অন্বেষা is a BCS preparation platform that provides mock MCQ tests, last year's questions, subject-wise practice, and result tracking to help candidates excel in the BCS & Govt. Job examination.",
   icons: {
-    icon: "/logo-2.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/logo-2.png", type: "image/png", sizes: "96x96" },
+    ],
+    shortcut: "/logo-2.png",
+    apple: "/logo-2.png",
   },
 };
 

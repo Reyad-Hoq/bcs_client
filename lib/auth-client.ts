@@ -2,8 +2,8 @@ import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields } from "better-auth/client/plugins";
 import { auth } from "./auth";
 export const authClient = createAuthClient({
-  baseURL: process.env.BASE_URL,
+  baseURL: process.env.BETTER_AUTHce_URL,
   plugins: [inferAdditionalFields<typeof auth>()],
 });
 
-export const { signIn, signUp, signOut, useSession } = createAuthClient();
+export const { signIn, signUp, signOut, useSession } = authClient;

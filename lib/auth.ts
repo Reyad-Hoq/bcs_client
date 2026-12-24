@@ -4,11 +4,16 @@ import { sendEmail } from "./sendMail/sendEmail";
 
 export const auth = betterAuth({
   database: new Pool({
-    connectionString: process.env.DB_URL,
+    connectionString: process.env.DATABASE_URL,
   }),
   emailAndPassword: {
     enabled: true,
   },
+  trustedOrigins: [
+    "https://www.onnwesha.com",
+    "https://onnwesha.com",
+    "http://localhost:3000", // লোকাল ডেভেলপমেন্টের জন্য
+  ],
   emailVerification: {
     sendVerificationEmail: async ({ user, url, token }, request) => {
       const { error } = await sendEmail({
