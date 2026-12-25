@@ -3,6 +3,8 @@
 import * as React from "react";
 import { Eye, EyeOff, Loader2, UserPlus } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -16,14 +18,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthShell } from "@/components/home/Authshell";
 import { authClient } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
 
 type Errors = Partial<Record<"name" | "email" | "mobile" | "password", string>>;
 
 // Accepts 01XXXXXXXXX, +8801XXXXXXXXX or 8801XXXXXXXXX (operator digit 3-9)
 const MOBILE_RE = /^(?:\+?88)?01[3-9]\d{8}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const USERNAME_RE = /^[a-zA-Z0-9_]{3,20}$/;
+// Bangla/English letters, marks, spaces, dots, apostrophes, hyphens
+const FULL_NAME_RE = /^[\p{L}\p{M}.' -]{2,60}$/u;
 
 export default function SignupPage() {
   const router = useRouter();
@@ -35,26 +37,34 @@ export default function SignupPage() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    const name = String(d.get("name") || "").trim();
+
+    const name = String(d.get("name") || "")
+      .trim()
+      .replace(/\s+/g, " ");
     const email = String(d.get("email") || "").trim();
     const mobile = String(d.get("mobile") || "").replace(/[\s-]/g, "");
     const password = String(d.get("password") || "");
 
     const next: Errors = {};
-    if (!USERNAME_RE.test(name))
-      next.name = "৩–২০ অক্ষর, শুধু ইংরেজি অক্ষর, সংখ্যা ও _ ব্যবহার করুন।";
-    if (!EMAIL_RE.test(email)) next.email = "সঠিক ইমেইল ঠিকানা দিন।";
-    if (!MOBILE_RE.test(mobile))
+    if (!FULL_NAME_RE.test(name)) {
+      next.name = "২–৬০ অক্ষরের বাংলা বা ইংরেজি পূর্ণ নাম দিন।";
+    }
+    if (!EMAIL_RE.test(email)) {
+      next.email = "সঠিক ইমেইল ঠিকানা দিন।";
+    }
+    if (!MOBILE_RE.test(mobile)) {
       next.mobile = "সঠিক মোবাইল নম্বর দিন, যেমন 01712345678।";
-    if (password.length < 8)
+    }
+    if (password.length < 8) {
       next.password = "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।";
+    }
 
     setErrors(next);
     if (Object.keys(next).length) return;
 
     setLoading(true);
     try {
-      const { data, error } = await authClient.signUp.email(
+      const { error } = await authClient.signUp.email(
         {
           name,
           email,
@@ -64,14 +74,38 @@ export default function SignupPage() {
         },
         {
           onSuccess: () => {
-            router.push("/");
+            toast.success(
+              `অ্যাকাউন্ট তৈরি হয়েছে! অনুগ্রহ করে ${email} ইমেইলটি ভেরিফাই করুন।`,
+              {
+                duration: 6000,
+                style: {
+                  backgroundColor: "#052e16",
+                  color: "#dcfce7",
+                  border: "1px solid #16a34a",
+                },
+              },
+            );
+            router.push(
+              `/auth/verify-email?email=${encodeURIComponent(email)}`,
+            );
             router.refresh();
           },
           onError: (ctx) => {
-            console.error(ctx.error.message);
+            const msg = ctx.error.message || "অ্যাকাউন্ট তৈরি করা যায়নি।";
+            toast.error(msg, {
+              style: {
+                backgroundColor: "#1c1917",
+                color: "#fecaca",
+                border: "1px solid #dc2626",
+              },
+            });
           },
         },
       );
+
+      if (error && !error.message) {
+        toast.error("অ্যাকাউন্ট তৈরি করা যায়নি, আবার চেষ্টা করুন।");
+      }
     } finally {
       setLoading(false);
     }
@@ -79,7 +113,7 @@ export default function SignupPage() {
 
   return (
     <AuthShell>
-      <Card>
+      <Card className="font-noto-sans-bengali">
         <CardHeader className="text-center">
           <CardTitle className="text-xl">নতুন অ্যাকাউন্ট খুলুন</CardTitle>
           <CardDescription>কয়েক মিনিটেই প্রস্তুতি শুরু করুন</CardDescription>
@@ -91,7 +125,7 @@ export default function SignupPage() {
                 id="name"
                 name="name"
                 autoComplete="name"
-                placeholder="rahim01"
+                placeholder="রাহিম উদ্দিন / Rahim Uddin"
                 aria-invalid={!!errors.name}
               />
             </Field>

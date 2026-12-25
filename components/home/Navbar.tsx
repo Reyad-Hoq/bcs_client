@@ -21,13 +21,12 @@ import {
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { ThemeSwitch, ThemeToggle } from "@/components/home/ThemeToggle";
-import { authClient } from "@/lib/auth-client";
-import { redirect } from "next/navigation";
 import { LogoMark } from "./Authshell";
-import { toast } from "sonner";
 import { capitalizeFirst } from "@/lib/capitalize";
 import AboutDropdown from "../shared/about-dropdown";
 import AboutDropdownDesktop from "../shared/about-dropwdown-desktop";
+import { useSession } from "@/lib/session/session";
+import { handleSignOut } from "@/lib/handleSignOut";
 
 const links = [
   { href: "/mock", label: "মক টেস্ট", icon: Timer },
@@ -36,15 +35,10 @@ const links = [
 ];
 
 export default function Navbar({ current = "/" }: { current?: string }) {
-  const { data: session } = authClient.useSession();
+  const { data: session } = useSession();
   const loggedIn = !!session?.user;
   const name = session?.user?.name || "User";
 
-  const handleSignOut = async () => {
-    await authClient.signOut();
-    toast.info("আপনি সাইন আউট করেছেন");
-    redirect("/");
-  };
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">

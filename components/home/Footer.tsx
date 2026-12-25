@@ -57,7 +57,7 @@ const columns = [
 
 // Replace these with your real profiles. Remove any you don't use.
 const socials = [
-  { label: "Facebook", href: "#", icon: FaFacebookF },
+  { label: "Facebook", href: "https://www.facebook.com/onnwesha.bcs", icon: FaFacebookF },
   { label: "YouTube", href: "#", icon: FaYoutube },
   { label: "Instagram", href: "#", icon: FaInstagram },
   { label: "LinkedIn", href: "#", icon: FaLinkedinIn },
@@ -191,7 +191,7 @@ export function Footer() {
               <Phone className="size-4" /> 01XXX-XXXXXX
             </span>
             <span className="flex items-center gap-2">
-              <Mail className="size-4" /> contact@example.com
+              <Mail className="size-4" /> support@onnwesha.com
             </span>
           </div>
 

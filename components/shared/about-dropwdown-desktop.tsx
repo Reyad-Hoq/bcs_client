@@ -1,21 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
-import {
-  BadgeInfo,
-  Target,
-  BookOpen,
-  HelpCircle,
-  Mail,
-  ChevronDown,
-} from "lucide-react";
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import { BadgeInfo, Target, BookOpen, HelpCircle, Mail } from "lucide-react";
 
 const aboutLinks = [
   { title: "আমাদের পরিচিতি", href: "/about", icon: BadgeInfo },
@@ -26,27 +21,60 @@ const aboutLinks = [
 ];
 
 export default function AboutDropdownDesktop() {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="inline-flex h-9  font-noto-sans-bengali items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground outline-none">
-        <BadgeInfo className="size-4" />
-        আমাদের সম্পর্কে
-        <ChevronDown className="size-4 opacity-60" />
-      </DropdownMenuTrigger>
+  const pathname = usePathname();
+  const router = useRouter();
 
-      <DropdownMenuContent align="start" sideOffset={8} className="w-52">
-        {aboutLinks.map(({ title, href, icon: Icon }) => (
-          <DropdownMenuItem key={href}>
-            <Link
-              href={href}
-              className="flex cursor-pointer items-center gap-2"
-            >
-              <Icon className="size-4" />
-              {title}
-            </Link>
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+  const handleHashClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    if (!href.startsWith("/#")) return;
+    const id = href.slice(2);
+
+    if (pathname === "/") {
+      e.preventDefault();
+      window.history.replaceState(null, "", href);
+      document.getElementById(id)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    } else {
+      e.preventDefault();
+      router.push(href);
+    }
+  };
+
+  return (
+    <NavigationMenu className="font-noto-sans-bengali">
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger className="inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium">
+            <BadgeInfo className="size-4" />
+            আমাদের সম্পর্কে
+          </NavigationMenuTrigger>
+
+          <NavigationMenuContent>
+            <ul className="flex w-52 flex-col gap-1 p-2">
+              {aboutLinks.map(({ title, href, icon: Icon }) => (
+                <li key={href}>
+                  <NavigationMenuLink
+                    render={
+                      <Link
+                        href={href}
+                        onClick={(e) => handleHashClick(e, href)}
+                        className="flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-sm hover:bg-accent"
+                      />
+                    }
+                  >
+                    <Icon className="size-4" />
+                    {title}
+                  </NavigationMenuLink>
+                </li>
+              ))}
+            </ul>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
   );
 }

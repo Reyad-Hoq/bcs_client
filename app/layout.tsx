@@ -88,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           <main>{children}</main>
-          <Toaster position="top-center" />
+          <Toaster position="top-center" theme="dark" />
         </ThemeProvider>
       </body>
     </html>
