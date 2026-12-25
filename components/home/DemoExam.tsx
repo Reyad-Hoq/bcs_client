@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const DEMO = {
   questions: 20,
   minutes: 15,
-  href: "/demo",
+  href: "/mock-test",
 };
 
 // Sample question shown in the preview card. Click an option to see the answer.

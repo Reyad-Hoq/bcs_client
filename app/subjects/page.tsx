@@ -17,6 +17,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
+import { DynamicBreadcrumb } from "@/components/shared/breadCrump";
 
 type Subject = {
   slug: string;
@@ -99,6 +100,11 @@ const subjects: Subject[] = [
   },
 ];
 
+const items = [
+  { label: "Home", href: "/" },
+  { label: "subjects", href: "/subjects" },
+];
+
 const bn = (n: number) => n.toLocaleString("bn-BD");
 
 export default function SubjectsPage() {
@@ -108,9 +114,10 @@ export default function SubjectsPage() {
   );
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14">
+    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14 font-noto-sans-bengali">
+      <DynamicBreadcrumb items={items} />
       <header className="flex flex-col gap-3">
-        <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+        <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl font-hind-siliguri">
           <span className="bg-gradient-to-r from-[#FFC93C] via-[#FF9A1F] to-[#E8383D] bg-clip-text text-transparent">
             বিষয়ভিত্তিক
           </span>{" "}
@@ -157,7 +164,9 @@ export default function SubjectsPage() {
                   <s.icon className="size-6" />
                 </span>
                 <span className="flex min-w-0 flex-col">
-                  <span className="font-bold leading-snug">{s.name}</span>
+                  <span className="font-bold leading-snug font-hind-siliguri">
+                    {s.name}
+                  </span>
                   <span className="text-sm text-muted-foreground tabular-nums">
                     {bn(s.questions)}টি প্রশ্ন
                   </span>

@@ -33,7 +33,7 @@ const columns = [
     links: [
       { label: "ব্লগ", href: "/blog" },
       { label: "পরীক্ষার রুটিন", href: "/routine" },
-      { label: "জব সার্কুলার", href: "/circulars" },
+      { label: "জব সার্কুলার", href: "/circular" },
       { label: "বিগত বছরের প্রশ্ন", href: "/previous-questions" },
     ],
   },
@@ -50,14 +50,18 @@ const columns = [
       { label: "প্রশ্ন করুন", href: "/ask" },
       { label: "প্রশ্নোত্তর", href: "/faq" },
       { label: "প্রাইভেসি পলিসি", href: "/privacy" },
-      { label: "টার্মস অব ইউজ", href: "/terms" },
+      { label: "শর্তাবলী", href: "/terms" },
     ],
   },
 ];
 
 // Replace these with your real profiles. Remove any you don't use.
 const socials = [
-  { label: "Facebook", href: "https://www.facebook.com/onnwesha.bcs", icon: FaFacebookF },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/onnwesha.bcs",
+    icon: FaFacebookF,
+  },
   { label: "YouTube", href: "#", icon: FaYoutube },
   { label: "Instagram", href: "#", icon: FaInstagram },
   { label: "LinkedIn", href: "#", icon: FaLinkedinIn },

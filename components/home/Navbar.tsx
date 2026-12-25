@@ -1,11 +1,9 @@
 "use client";
 //icons
 import {
-  ListChecks,
   LogIn,
   Menu,
-  Timer,
-  Zap,
+  BriefcaseBusiness as Job,
   User as Profile,
 } from "lucide-react";
 
@@ -24,14 +22,15 @@ import { ThemeSwitch, ThemeToggle } from "@/components/home/ThemeToggle";
 import { LogoMark } from "./Authshell";
 import { capitalizeFirst } from "@/lib/capitalize";
 import AboutDropdown from "../shared/about-dropdown";
-import AboutDropdownDesktop from "../shared/about-dropwdown-desktop";
 import { useSession } from "@/lib/session/session";
 import { handleSignOut } from "@/lib/handleSignOut";
+import { DesktopNav } from "../shared/desktopNav";
 
 const links = [
-  { href: "/mock", label: "মক টেস্ট", icon: Timer },
-  { href: "/rapid-fire", label: "Rapid Fire", icon: Zap },
-  { href: "/subjects", label: "বিষয়ভিত্তিক", icon: ListChecks },
+  // { href: "/mock", label: "মক টেস্ট", icon: Timer },
+  // { href: "/rapid-fire", label: "Rapid Fire", icon: Zap },
+  // { href: "/subjects", label: "বিষয়ভিত্তিক", icon: ListChecks },
+  { href: "/circular", label: "জব সার্কুলার", icon: Job },
 ];
 
 export default function Navbar({ current = "/" }: { current?: string }) {
@@ -56,7 +55,7 @@ export default function Navbar({ current = "/" }: { current?: string }) {
         {/* Desktop links */}
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           <div>
-            <AboutDropdownDesktop />
+            <DesktopNav />
           </div>
           {links.map(({ href, label, icon: Icon }) => (
             <Button

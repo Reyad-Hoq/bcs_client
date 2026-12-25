@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import type { LucideIcon } from "lucide-react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -10,17 +11,30 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { BadgeInfo, Target, BookOpen, HelpCircle, Mail } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const aboutLinks = [
-  { title: "আমাদের পরিচিতি", href: "/about", icon: BadgeInfo },
-  { title: "আমাদের লক্ষ্য", href: "/about/mission", icon: Target },
-  { title: "আমাদের কার্যক্রম", href: "/about/activities", icon: BookOpen },
-  { title: "সাধারণ জিজ্ঞাসা", href: "/faq", icon: HelpCircle },
-  { title: "যোগাযোগ", href: "/contact", icon: Mail },
-];
+export interface NavMenuItem {
+  title: string;
+  href: string;
+  icon: LucideIcon;
+  description?: string;
+}
 
-export default function AboutDropdownDesktop() {
+interface NavMenuDropdownProps {
+  label: string;
+  triggerIcon?: LucideIcon;
+  items: NavMenuItem[];
+  className?: string;
+  contentClassName?: string;
+}
+
+export function NavMenuDropdown({
+  label,
+  triggerIcon: TriggerIcon,
+  items,
+  className,
+  contentClassName,
+}: NavMenuDropdownProps) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -29,45 +43,52 @@ export default function AboutDropdownDesktop() {
     href: string,
   ) => {
     if (!href.startsWith("/#")) return;
+
     const id = href.slice(2);
+    e.preventDefault();
 
     if (pathname === "/") {
-      e.preventDefault();
       window.history.replaceState(null, "", href);
       document.getElementById(id)?.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
     } else {
-      e.preventDefault();
       router.push(href);
     }
   };
 
   return (
-    <NavigationMenu className="font-noto-sans-bengali">
+    <NavigationMenu className={cn("font-noto-sans-bengali", className)}>
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuTrigger className="inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium">
-            <BadgeInfo className="size-4" />
-            আমাদের সম্পর্কে
+            {TriggerIcon && <TriggerIcon className="size-4" />}
+            {label}
           </NavigationMenuTrigger>
 
           <NavigationMenuContent>
-            <ul className="flex w-52 flex-col gap-1 p-2">
-              {aboutLinks.map(({ title, href, icon: Icon }) => (
+            <ul className={cn("flex w-56 flex-col gap-1 p-2", contentClassName)}>
+              {items.map(({ title, href, icon: Icon, description }) => (
                 <li key={href}>
                   <NavigationMenuLink
                     render={
                       <Link
                         href={href}
                         onClick={(e) => handleHashClick(e, href)}
-                        className="flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-sm hover:bg-accent"
+                        className="flex cursor-pointer items-start gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors hover:bg-accent"
                       />
                     }
                   >
-                    <Icon className="size-4" />
-                    {title}
+                    <Icon className="mt-0.5 size-4 shrink-0" />
+                    <div className="flex flex-col">
+                      <span>{title}</span>
+                      {description && (
+                        <span className="text-xs text-muted-foreground">
+                          {description}
+                        </span>
+                      )}
+                    </div>
                   </NavigationMenuLink>
                 </li>
               ))}
