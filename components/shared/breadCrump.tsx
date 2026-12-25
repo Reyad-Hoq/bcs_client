@@ -1,5 +1,5 @@
-import Link from "next/link"
-import { Fragment } from "react"
+import Link from "next/link";
+import { Fragment } from "react";
 
 import {
   Breadcrumb,
@@ -9,33 +9,33 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
+} from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu";
 
 export interface BreadcrumbItemType {
-  label: string
-  href?: string // শেষ আইটেমটির (current page) href লাগবে না
+  label: string;
+  href?: string; // শেষ আইটেমটির (current page) href লাগবে না
 }
 
 interface DynamicBreadcrumbProps {
-  items: BreadcrumbItemType[]
+  items: BreadcrumbItemType[];
 }
 
 export function DynamicBreadcrumb({ items }: DynamicBreadcrumbProps) {
-  if (!items || items.length === 0) return null
+  if (!items || items.length === 0) return null;
 
   // যদি ৩টির বেশি আইটেম থাকে, তবে মাঝখানেরগুলো ড্রপডাউনে দেখাবে
-  const hasManyItems = items.length > 3
-  const firstItem = items[0]
-  const middleItems = hasManyItems ? items.slice(1, -2) : []
-  const lastItems = hasManyItems ? items.slice(-2) : items.slice(1)
+  const hasManyItems = items.length > 3;
+  const firstItem = items[0];
+  const middleItems = hasManyItems ? items.slice(1, -2) : [];
+  const lastItems = hasManyItems ? items.slice(-2) : items.slice(1);
 
   return (
     <Breadcrumb>
@@ -43,7 +43,7 @@ export function DynamicBreadcrumb({ items }: DynamicBreadcrumbProps) {
         {/* প্রথম আইটেম (যেমন: Home) */}
         <BreadcrumbItem>
           {firstItem.href && items.length > 1 ? (
-            <BreadcrumbLink asChild>
+            <BreadcrumbLink>
               <Link href={firstItem.href}>{firstItem.label}</Link>
             </BreadcrumbLink>
           ) : (
@@ -57,7 +57,7 @@ export function DynamicBreadcrumb({ items }: DynamicBreadcrumbProps) {
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+                <DropdownMenuTrigger>
                   <Button size="icon-sm" variant="ghost">
                     <BreadcrumbEllipsis />
                     <span className="sr-only">Toggle menu</span>
@@ -66,7 +66,7 @@ export function DynamicBreadcrumb({ items }: DynamicBreadcrumbProps) {
                 <DropdownMenuContent align="start">
                   <DropdownMenuGroup>
                     {middleItems.map((item, idx) => (
-                      <DropdownMenuItem key={idx} asChild>
+                      <DropdownMenuItem key={idx}>
                         {item.href ? (
                           <Link href={item.href}>{item.label}</Link>
                         ) : (
@@ -83,7 +83,7 @@ export function DynamicBreadcrumb({ items }: DynamicBreadcrumbProps) {
 
         {/* বাকি শেষের আইটেমগুলো */}
         {lastItems.map((item, idx) => {
-          const isLast = idx === lastItems.length - 1
+          const isLast = idx === lastItems.length - 1;
           return (
             <Fragment key={idx}>
               <BreadcrumbSeparator />
@@ -91,15 +91,15 @@ export function DynamicBreadcrumb({ items }: DynamicBreadcrumbProps) {
                 {isLast || !item.href ? (
                   <BreadcrumbPage>{item.label}</BreadcrumbPage>
                 ) : (
-                  <BreadcrumbLink asChild>
+                  <BreadcrumbLink>
                     <Link href={item.href}>{item.label}</Link>
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>
             </Fragment>
-          )
+          );
         })}
       </BreadcrumbList>
     </Breadcrumb>
-  )
+  );
 }
