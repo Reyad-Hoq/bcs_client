@@ -6,6 +6,8 @@ import { Check, Flame, RotateCcw, Timer, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { RapidFireDes } from "@/components/subjects/RapidFireDes";
+import { DynamicBreadcrumb } from "@/components/shared/breadCrump";
 
 /* ---------------------------------------------------------------
    SETTINGS
@@ -83,6 +85,11 @@ export default function RapidFirePage() {
 
   const total = QUESTIONS.length;
   const revealed = picked !== null;
+
+  const items = [
+    { label: "Home", href: "/" },
+    { label: "Rapid-fire", href: "/rapid-fire" },
+  ];
 
   function begin() {
     setI(0);
@@ -164,6 +171,8 @@ export default function RapidFirePage() {
           দ্রুত ভাবুন, দ্রুত উত্তর দিন। প্রতিটি প্রশ্নে মাত্র {bn(SECONDS)}{" "}
           সেকেন্ড।
         </p>
+
+        <RapidFireDes />
 
         <Card className="w-full text-left">
           <CardContent className="flex flex-col gap-3 pt-6 text-sm">
@@ -258,6 +267,7 @@ export default function RapidFirePage() {
 
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-5 px-4 py-6">
+      <DynamicBreadcrumb items={items} />
       <div className="flex items-center justify-between text-sm">
         <span className="text-muted-foreground tabular-nums">
           প্রশ্ন {bn(i + 1)} / {bn(total)}

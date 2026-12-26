@@ -68,7 +68,9 @@ export function NavMenuDropdown({
           </NavigationMenuTrigger>
 
           <NavigationMenuContent>
-            <ul className={cn("flex w-56 flex-col gap-1 p-2", contentClassName)}>
+            <ul
+              className={cn("flex w-56 flex-col gap-1 p-2", contentClassName)}
+            >
               {items.map(({ title, href, icon: Icon, description }) => (
                 <li key={href}>
                   <NavigationMenuLink

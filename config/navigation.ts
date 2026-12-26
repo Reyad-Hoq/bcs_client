@@ -34,7 +34,7 @@ export const ABOUT_NAV_ITEMS: NavMenuItem[] = [
 ];
 
 export const EXAM_NAV_ITEMS: NavMenuItem[] = [
-  { title: "মক টেস্ট", href: "/mock-test", icon: ClipboardCheck },
+  { title: "MCQ মক টেস্ট", href: "/mock-test", icon: ClipboardCheck },
   { title: "Rapid Fire", href: "/rapid-fire", icon: Zap },
   { title: "বিষয়ভিত্তিক পরীক্ষা", href: "/subjects", icon: Layers },
 ];
