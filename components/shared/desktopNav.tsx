@@ -50,28 +50,28 @@ export function MobileNav() {
     <div className="flex flex-col md:flex-row md:items-center gap-1 ">
       <NavMenuDropdown
         label="আমাদের সম্পর্কে"
-        variant="desktop"
+        variant="mobile"
         triggerIcon={BadgeInfo}
         items={ABOUT_NAV_ITEMS}
       />
 
       <NavMenuDropdown
         label="পরীক্ষা"
-        variant="desktop"
+        variant="mobile"
         triggerIcon={GraduationCap}
         items={EXAM_NAV_ITEMS}
       />
 
       <NavMenuDropdown
         label="জব ক্যাটাগরি"
-        variant="desktop"
+        variant="mobile"
         triggerIcon={Funnel}
         items={JOBS_NAV_ITEMS}
       />
 
       <NavMenuDropdown
         label="বিষয়ভিত্তিক"
-        variant="desktop"
+        variant="mobile"
         triggerIcon={ListChecks}
         items={SUBJECTS_NAV_ITEMS}
       />

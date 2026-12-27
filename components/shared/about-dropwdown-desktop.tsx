@@ -1,9 +1,11 @@
+
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, type LucideIcon } from "lucide-react";
+
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -12,6 +14,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+
 import { cn } from "@/lib/utils";
 
 export interface NavMenuItem {
@@ -23,7 +26,7 @@ export interface NavMenuItem {
 
 interface NavMenuDropdownProps {
   label: string;
-  href?: string; // Desktop-এ click করলে কোথায় যাবে
+  href?: string;
   triggerIcon?: LucideIcon;
   items: NavMenuItem[];
   className?: string;
@@ -46,16 +49,13 @@ export function NavMenuDropdown({
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navigateTo = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    targetHref: string,
-  ) => {
+  const navigateTo = (targetHref: string) => {
     if (targetHref.startsWith("/#")) {
       const id = targetHref.slice(2);
-      e.preventDefault();
 
       if (pathname === "/") {
         window.history.replaceState(null, "", targetHref);
+
         document.getElementById(id)?.scrollIntoView({
           behavior: "smooth",
           block: "start",
@@ -63,16 +63,30 @@ export function NavMenuDropdown({
       } else {
         router.push(targetHref);
       }
+
+      return;
+    }
+
+    router.push(targetHref);
+  };
+
+  const handleItemClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetHref: string,
+  ) => {
+    if (targetHref.startsWith("/#")) {
+      e.preventDefault();
+      navigateTo(targetHref);
     }
 
     setMobileOpen(false);
     onNavigate?.();
   };
 
-  // 📱 MOBILE: লিংকে যাবে না, শুধু accordion খুলবে
+  // MOBILE
   if (variant === "mobile") {
     return (
-      <div className={cn("font-noto-sans-bengali w-full", className)}>
+      <div className={cn("w-full font-noto-sans-bengali", className)}>
         <button
           type="button"
           aria-expanded={mobileOpen}
@@ -83,6 +97,7 @@ export function NavMenuDropdown({
             {TriggerIcon && <TriggerIcon className="size-4" />}
             {label}
           </span>
+
           <ChevronDown
             className={cn(
               "size-4 transition-transform duration-200",
@@ -92,19 +107,27 @@ export function NavMenuDropdown({
         </button>
 
         {mobileOpen && (
-          <ul className={cn("mt-1 flex flex-col gap-1 pl-4", contentClassName)}>
+          <ul
+            className={cn(
+              "mt-1 flex flex-col gap-1 pl-4",
+              contentClassName,
+            )}
+          >
             {items.map((item) => {
               const Icon = item.icon;
+
               return (
-                <li key={`${item.href}-${item.title}`}>
+                <li key={item.href}>
                   <Link
                     href={item.href}
-                    onClick={(e) => navigateTo(e, item.href)}
+                    onClick={(e) => handleItemClick(e, item.href)}
                     className="flex items-start gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors hover:bg-accent"
                   >
                     <Icon className="mt-0.5 size-4 shrink-0" />
+
                     <div className="flex flex-col">
                       <span>{item.title}</span>
+
                       {item.description && (
                         <span className="text-xs text-muted-foreground">
                           {item.description}
@@ -121,54 +144,58 @@ export function NavMenuDropdown({
     );
   }
 
-  // 💻 DESKTOP: hover/dropdown থাকবে, আর trigger click করলে href-এ যাবে
+  // DESKTOP
   return (
-    <NavigationMenu className={cn("font-noto-sans-bengali", className)}>
+    <NavigationMenu
+      delayDuration={0}
+      skipDelayDuration={0}
+      className={cn("font-noto-sans-bengali", className)}
+    >
       <NavigationMenuList>
         <NavigationMenuItem>
-          {href ? (
-            <Link
-              href={href}
-              onClick={(e) => navigateTo(e, href)}
-              className="inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors hover:bg-accent"
-            >
-              {TriggerIcon && <TriggerIcon className="size-4" />}
-              {label}
-              <ChevronDown className="size-3.5 opacity-70" />
-            </Link>
-          ) : (
-            <NavigationMenuTrigger className="inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium">
-              {TriggerIcon && <TriggerIcon className="size-4" />}
-              {label}
-            </NavigationMenuTrigger>
-          )}
+          <NavigationMenuTrigger
+            onClick={(e) => {
+              if (!href) return;
 
-          <NavigationMenuContent>
-            <ul
-              className={cn("flex w-56 flex-col gap-1 p-2", contentClassName)}
-            >
+              e.preventDefault();
+              navigateTo(href);
+            }}
+            className="h-9 gap-2 rounded-md bg-transparent px-3 text-sm font-medium hover:bg-accent"
+          >
+            {TriggerIcon && <TriggerIcon className="size-4" />}
+            {label}
+          </NavigationMenuTrigger>
+
+          <NavigationMenuContent
+            className={cn(
+              "!animate-none !duration-0",
+              contentClassName,
+            )}
+          >
+            <ul className="flex w-56 flex-col gap-1 p-2">
               {items.map((item) => {
                 const Icon = item.icon;
+
                 return (
-                  <li key={`${item.href}-${item.title}`}>
-                    <NavigationMenuLink
-                      render={
-                        <Link
-                          href={item.href}
-                          onClick={(e) => navigateTo(e, item.href)}
-                          className="flex cursor-pointer items-start gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors hover:bg-accent"
-                        />
-                      }
-                    >
-                      <Icon className="mt-0.5 size-4 shrink-0" />
-                      <div className="flex flex-col">
-                        <span>{item.title}</span>
-                        {item.description && (
-                          <span className="text-xs text-muted-foreground">
-                            {item.description}
-                          </span>
-                        )}
-                      </div>
+                  <li key={item.href}>
+                    <NavigationMenuLink>
+                      <Link
+                        href={item.href}
+                        onClick={(e) => handleItemClick(e, item.href)}
+                        className="flex items-start gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors hover:bg-accent"
+                      >
+                        <Icon className="mt-0.5 size-4 shrink-0" />
+
+                        <div className="flex flex-col">
+                          <span>{item.title}</span>
+
+                          {item.description && (
+                            <span className="text-xs text-muted-foreground">
+                              {item.description}
+                            </span>
+                          )}
+                        </div>
+                      </Link>
                     </NavigationMenuLink>
                   </li>
                 );
