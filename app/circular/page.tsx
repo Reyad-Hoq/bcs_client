@@ -83,11 +83,11 @@ export default function CircularsPage() {
   )
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14">
+    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14 font-noto-sans-bengali">
       <header className="flex flex-col gap-3">
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E8383D]/15 px-3 py-1 text-xs font-semibold text-[#E8383D]">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E8383D]/15 px-3 py-1 text-sm text-[#E8383D] font-hind-siliguri font-semibold">
           <Megaphone className="size-3.5" />
-          সার্কুলার
+          জব বিজ্ঞপ্তি 
         </span>
         <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
           চাকরির{" "}

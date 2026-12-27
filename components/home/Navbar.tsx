@@ -23,7 +23,7 @@ import { LogoMark } from "./Authshell";
 import { capitalizeFirst } from "@/lib/capitalize";
 import { useSession } from "@/lib/session/session";
 import { handleSignOut } from "@/lib/handleSignOut";
-import { DesktopNav } from "../shared/desktopNav";
+import { DesktopNav, MobileNav } from "../shared/desktopNav";
 
 const links = [{ href: "/circular", label: "জব সার্কুলার", icon: Job }];
 
@@ -121,7 +121,7 @@ export default function Navbar({ current = "/" }: { current?: string }) {
                 </SheetTitle>
               </SheetHeader>
               <nav aria-label="Mobile" className="flex flex-col gap-1 px-4">
-                <DesktopNav />
+                <MobileNav />
                 {links.map(({ href, label, icon: Icon }) => (
                   <SheetClose
                     key={href}

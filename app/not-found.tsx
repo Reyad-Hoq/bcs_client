@@ -7,10 +7,10 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="relative isolate flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden bg-background p-4 text-center">
+    <main className="relative isolate flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden bg-background p-4 text-center font-hind-siliguri">
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 [background-image:radial-gradient(50%_45%_at_30%_20%,rgba(31,111,235,0.16),transparent),radial-gradient(45%_40%_at_75%_80%,rgba(255,154,31,0.14),transparent)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(50%_45%_at_30%_20%,rgba(31,111,235,0.16),transparent),radial-gradient(45%_40%_at_75%_80%,rgba(255,154,31,0.14),transparent)]"
       />
 
       {/* 4 ০ 4, where the zero is the three overlapping brand circles */}
