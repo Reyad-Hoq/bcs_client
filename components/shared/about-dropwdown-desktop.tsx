@@ -147,8 +147,6 @@ export function NavMenuDropdown({
   // DESKTOP
   return (
     <NavigationMenu
-      delayDuration={0}
-      skipDelayDuration={0}
       className={cn("font-noto-sans-bengali", className)}
     >
       <NavigationMenuList>
